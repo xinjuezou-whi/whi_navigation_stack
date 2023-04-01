@@ -1,0 +1,14 @@
+GlobalPlanner:
+  allow_unknown: true # def true
+  default_tolerance: 0.0 # def 0.0
+  visualize_potential: false # def false
+  use_dijkstra: true # def true
+  use_quadratic: true # def true
+  use_grid_path: false # def false
+  old_navfn_behavior: false # def false
+  lethal_cost: 253 # def 253
+  neutral_cost: 50   # def 50
+  cost_factor: 2.0  # def 3.0
+  publish_potential: true # def true
+  orientation_mode: 0 # def 0
+  orientation_window_size: 1 # def 1

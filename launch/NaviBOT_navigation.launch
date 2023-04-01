@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<launch>
+  <param name="use_sim_time" value="false"/>
+
+  <!-- Arguments -->
+  <arg name="robot_name" default="whi_01"/>
+  <arg name="remote" default="true"/>
+  <arg name="series" default="A1"/>
+  <arg name="model" default="ackermann"/>
+  <arg name="local_planner" default="teb"/>
+  <arg name="map_file" default="$(find whi_navigation_stack)/maps/map.yaml"/>
+  <arg name="with_rviz" default="true"/>
+  <arg name="remember" default="true"/>
+  <arg name="refuse" default="true"/>
+  <param name="map_path" type="string" value="$(arg map_file)"/>
+  <param name="with_rviz" type="bool" value="$(arg with_rviz)"/>
+
+  <group ns="$(arg robot_name)">
+    <!-- Map server optional -->
+    <group unless="$(arg remote)">
+      <node pkg="map_server" name="map_server" type="map_server" args="$(arg map_file)"/>
+    </group>
+
+    <!-- LiDAR -->
+    <!-- <include file="$(find delta_2b_lidar)/launch/delta_2b_lidar.launch"/> -->
+    <!--<include file="$(find sick_scan)/launch/sick_nav_2xx.launch"/>-->
+    <include file="$(find rplidar_ros)/launch/rplidar.launch">
+      <arg name="screen_out" value="true"/>
+    </include>
+
+    <!-- navigation user interface -->
+    <!--<include file="$(find whi_navigation_ux)/launch/NaviBOT_ux.launch"/>-->
+  
+    <!-- motion interface -->
+    <arg name="interface_file" value="NaviBOT_$(arg series)_$(arg model).launch" unless="$(arg refuse)"/>
+    <arg name="interface_file" value="NaviBOT_$(arg series)_$(arg model)_ekf.launch" if="$(arg refuse)"/>
+    <include file="$(find whi_motion_interface)/launch/$(arg interface_file)">
+      <arg name="remember" value="$(arg remember)"/>
+    </include>
+
+    <!-- battery monitor -->
+    <!--<include file="$(find whi_battery_monitor)/launch/whi_battery_monitor.launch"/>-->
+
+    <arg name="control_type" value="local" unless="$(arg remote)"/>
+    <arg name="control_type" value="remote" if="$(arg remote)"/>
+    <!-- AMCL -->
+    <include file="$(find whi_navigation_stack)/launch/amcl_$(arg control_type).launch"/>
+
+    <!-- move_base -->
+    <include file="$(find whi_navigation_stack)/launch/move_base_$(arg control_type).launch">
+      <arg name="local_planner" value="$(arg local_planner)"/>
+      <arg name="model" value="$(arg model)"/>
+    </include>
+  </group>
+
+  <!-- rviz -->
+  <group if="$(arg with_rviz)">
+    <arg name="config_file" value="navigation_$(arg local_planner).rviz"/>
+    <node pkg="rviz" type="rviz" name="rviz_host" required="true" output="screen"
+      args="-d $(find whi_navigation_stack)/rviz/$(arg config_file)"/>
+  </group>
+
+</launch>

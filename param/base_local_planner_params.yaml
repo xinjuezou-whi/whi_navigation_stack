@@ -1,0 +1,54 @@
+controller_frequency: 8.0
+recovery_behavior_enabled: true
+clearing_rotation_allowed: false
+base_local_planner: base_local_planner/TrajectoryPlannerROS
+
+TrajectoryPlannerROS:
+# Robot Configuration Parameters
+  max_vel_x: 0.25
+  # the minimum forward velocity allowed for the base in meters/sec
+  # it is useful to specify this to guarantee that velocity commands sent to
+  # a mobile base are high enough to allow the base to overcome friction
+  min_vel_x: 0.1
+  max_vel_theta: 0.3
+  min_vel_theta: -0.3
+  min_in_place_vel_theta: 0.4
+  # speed used for driving during escapes in meters/sec
+  # note that it must be negative in order for the robot to actually reverse
+  # a positive speed will cause the robot to move forward while attempting to escape
+  escape_vel: -0.1
+
+  acc_lim_x: 2.5
+  acc_lim_y: 2.5
+  acc_lim_theta: 0.6 # 3.2
+
+  holonomic_robot: false
+
+# Goal Tolerance Parametes
+  xy_goal_tolerance: 0.1
+  yaw_goal_tolerance: 0.1
+  latch_xy_goal_tolerance: false
+
+# Forward Simulation Parameters
+  sim_time: 2.0 # 1.0
+  sim_granularity: 0.05
+  angular_sim_granularity : 0.05
+  vx_samples: 10
+  vtheta_samples: 20
+
+# Trajectory Scoring Parameters
+  meter_scoring: true
+  path_distance_bias: 32
+  path_distance_bias: 24
+  occdist_scale: 0.1
+  heading_lookahead: 0.325
+  heading_scoring: false
+  heading_scoring_timestep: 0.8
+  dwa: true
+  publish_cost_grid_pc: false
+
+# Oscillation Prevention Parameters
+  oscillation_reset_dist: 0.05
+
+# Global Plan Parameters
+  prune_plan: true
