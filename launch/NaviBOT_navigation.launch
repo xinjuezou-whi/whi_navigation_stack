@@ -11,7 +11,7 @@
   <arg name="map_file" default="$(find whi_navigation_stack)/maps/map.yaml"/>
   <arg name="with_rviz" default="true"/>
   <arg name="remember" default="true"/>
-  <arg name="refuse" default="true"/>
+  <arg name="fuse" default="true"/>
   <param name="map_path" type="string" value="$(arg map_file)"/>
   <param name="with_rviz" type="bool" value="$(arg with_rviz)"/>
 
@@ -32,8 +32,8 @@
     <!--<include file="$(find whi_navigation_ux)/launch/NaviBOT_ux.launch"/>-->
   
     <!-- motion interface -->
-    <arg name="interface_file" value="NaviBOT_$(arg series)_$(arg model).launch" unless="$(arg refuse)"/>
-    <arg name="interface_file" value="NaviBOT_$(arg series)_$(arg model)_ekf.launch" if="$(arg refuse)"/>
+    <arg name="interface_file" value="NaviBOT_$(arg series)_$(arg model).launch" unless="$(arg fuse)"/>
+    <arg name="interface_file" value="NaviBOT_$(arg series)_$(arg model)_ekf.launch" if="$(arg fuse)"/>
     <include file="$(find whi_motion_interface)/launch/$(arg interface_file)">
       <arg name="remember" value="$(arg remember)"/>
     </include>
