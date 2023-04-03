@@ -6,12 +6,13 @@
   <!-- <include file="$(find delta_2b_lidar)/launch/delta_2b_lidar.launch" /> -->
   <!--<include file="$(find sick_scan)/launch/sick_nav_2xx.launch" />-->
   <include file="$(find rplidar_ros)/launch/rplidar.launch">
-    <arg name="to_screen" value="true"/>
+    <arg name="screen_out" value="true"/>
   </include>
 
   <!--- robot configuration -->
   <!--<include file="$(find whi_motion_interface)/launch/NaviBOT_A1_differential.launch"/>-->
   <include file="$(find whi_motion_interface)/launch/NaviBOT_A1_ackermann.launch" />
+  <!--<include file="$(find whi_motion_interface)/launch/NaviBOT_B1_differential.launch"/>-->
 
   <arg name="geotiff_map_file_path" default="$(find hector_geotiff)/maps"/>
   <include file="$(find whi_navigation_stack)/launch/mapping_hector.launch"/>
