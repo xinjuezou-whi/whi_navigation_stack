@@ -4,7 +4,7 @@
 
   <!-- Arguments -->
   <arg name="robot_name" default="whi_01"/>
-  <arg name="remote" default="true"/>
+  <arg name="remote" default="false"/>
   <arg name="series" default="A1"/>
   <arg name="model" default="ackermann"/>
   <arg name="local_planner" default="teb"/>
@@ -26,6 +26,7 @@
     <!--<include file="$(find sick_scan)/launch/sick_nav_2xx.launch"/>-->
     <include file="$(find rplidar_ros)/launch/rplidar.launch">
       <arg name="screen_off" value="true"/>
+      <arg name="frame_id" value="$(arg robot_name)/laser"/>
     </include>
 
     <!-- navigation user interface -->
@@ -35,6 +36,7 @@
     <arg name="interface_file" value="NaviBOT_$(arg series)_$(arg model).launch" unless="$(arg fuse)"/>
     <arg name="interface_file" value="NaviBOT_$(arg series)_$(arg model)_ekf.launch" if="$(arg fuse)"/>
     <include file="$(find whi_motion_interface)/launch/$(arg interface_file)">
+      <arg name="robot_name" default="$(arg robot_name)"/>
       <arg name="remember" value="$(arg remember)"/>
     </include>
 
@@ -44,19 +46,23 @@
     <arg name="control_type" value="local" unless="$(arg remote)"/>
     <arg name="control_type" value="remote" if="$(arg remote)"/>
     <!-- AMCL -->
-    <include file="$(find whi_navigation_stack)/launch/amcl_$(arg control_type).launch"/>
+    <include file="$(find whi_navigation_stack)/launch/amcl_$(arg control_type).launch">
+      <arg name="odom_frame" value="$(arg robot_name)/odom"/>
+      <arg name="base_frame" value="$(arg robot_name)/base_link"/>
+    </include>
 
     <!-- move_base -->
     <include file="$(find whi_navigation_stack)/launch/move_base_$(arg control_type).launch">
       <arg name="local_planner" value="$(arg local_planner)"/>
       <arg name="model" value="$(arg model)"/>
+      <arg name="robot_name" value="$(arg robot_name)"/>
     </include>
   </group>
 
   <!-- rviz -->
   <group if="$(arg with_rviz)">
     <arg name="config_file" value="navigation_$(arg local_planner).rviz"/>
-    <node pkg="rviz" type="rviz" name="rviz_host" required="true" output="screen"
+    <node pkg="rviz" type="rviz" name="rviz_$(arg robot_name)" required="true" output="screen"
       args="-d $(find whi_navigation_stack)/rviz/$(arg config_file)"/>
   </group>
 
