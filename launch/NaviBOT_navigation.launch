@@ -41,7 +41,9 @@
     </include>
 
     <!-- battery monitor -->
-    <!--<include file="$(find whi_battery_monitor)/launch/whi_battery_monitor.launch"/>-->
+    <!--<include file="$(find whi_battery_monitor)/launch/whi_battery_monitor.launch">
+      <arg name="robot_name" default="$(arg robot_name)"/>
+    </include>-->
 
     <arg name="control_type" value="local" unless="$(arg remote)"/>
     <arg name="control_type" value="remote" if="$(arg remote)"/>
