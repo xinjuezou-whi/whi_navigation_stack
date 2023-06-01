@@ -9,7 +9,7 @@
   <arg name="local_planner_file" default="$(arg local_planner)_$(arg model)_local_planner_params.yaml"
     if="$(eval arg('local_planner') == 'teb')"/>
 
-  <node pkg="move_base" type="move_base" respawn="false" name="move_base" output="screen">
+  <node pkg="whi_move_base" type="whi_move_base" respawn="false" name="whi_move_base" output="screen">
     <rosparam file="$(find whi_navigation_stack)/param/costmap_common_params.yaml" command="load" subst_value="true" ns="global_costmap"/>
     <rosparam file="$(find whi_navigation_stack)/param/costmap_common_params.yaml" command="load" subst_value="true" ns="local_costmap"/>
     <rosparam file="$(find whi_navigation_stack)/param/global_costmap_params.yaml" command="load" subst_value="true"/>
