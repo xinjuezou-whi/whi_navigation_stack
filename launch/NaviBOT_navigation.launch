@@ -67,7 +67,7 @@
   <!-- rviz -->
   <group if="$(arg with_rviz)">
     <arg name="config_file" value="navigation_$(arg local_planner).rviz"/>
-    <node pkg="rviz" type="rviz" name="rviz_$(arg robot_name)" required="true" output="screen"
+    <node pkg="rviz" type="rviz" name="$(anon rviz)" required="true" output="screen"
       args="-d $(find whi_navigation_stack)/rviz/$(arg config_file)"/>
   </group>
 
