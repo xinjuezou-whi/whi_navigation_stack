@@ -32,7 +32,7 @@
     </include>
 
     <!-- navigation user interface -->
-    <!--<include file="$(find whi_navigation_ux)/launch/NaviBOT_ux.launch"/>-->
+    <!-- <include file="$(find whi_navigation_ux)/launch/NaviBOT_ux.launch"/> -->
   
     <!-- motion interface -->
     <arg name="interface_file" value="NaviBOT_$(arg series)_$(arg model).launch" unless="$(arg fuse)"/>
@@ -43,12 +43,12 @@
     </include>
 
     <!-- battery monitor -->
-    <!--<include file="$(find whi_pose_registration)/launch/whi_pose_registration.launch">
+    <!-- <include file="$(find whi_pose_registration)/launch/whi_pose_registration.launch">
       <arg name="robot_name" default="$(arg robot_name)"/>
     </include>-->
-    <!--<include file="$(find whi_battery_monitor)/launch/whi_battery_monitor.launch">
+    <!-- <include file="$(find whi_battery_monitor)/launch/whi_battery_monitor.launch">
       <arg name="robot_name" default="$(arg robot_name)"/>
-    </include>-->
+    </include> -->
 
     <!-- AMCL -->
     <include file="$(find whi_navigation_stack)/launch/amcl_$(arg control_type).launch">
