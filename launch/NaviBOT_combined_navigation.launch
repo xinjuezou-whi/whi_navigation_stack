@@ -82,7 +82,6 @@
       <arg name="vehicle_model" value="$(arg vehicle_model)"/>
       <arg name="with_rviz" value="false"/>
     </include>
-
   </group>
 
   <!-- rviz -->
