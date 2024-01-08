@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <launch>
   <!-- arguments -->
-  <arg name="robot_name" default="whi_02"/>
+  <arg name="robot_name" default="whi"/>
   <arg name="remote" default="false"/>
   <arg name="vehicle" default="L1"/>
   <arg name="vehicle_model" default="differential"/>

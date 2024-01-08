@@ -1,15 +1,15 @@
 <?xml version="1.0"?>
 <launch>
   <!-- arguments -->
-  <arg name="robot_name" default="whi_01"/>
+  <arg name="robot_name" default="whi"/>
   <arg name="remote" default="false"/>
-  <arg name="series" default="A1"/>
-  <arg name="model" default="ackermann"/>
-  <arg name="local_planner" default="teb"/>
+  <arg name="vehicle" default="L1"/>
+  <arg name="vehicle_model" default="differential"/>
+  <arg name="local_planner" default="dwa"/>
   <arg name="map_file" default="$(find whi_navigation_stack)/maps/map.yaml"/>
   <arg name="with_rviz" default="true"/>
   <arg name="remember" default="true"/>
-  <arg name="fuse" default="true"/>
+  <arg name="fuse" default="false"/>
   <arg name="control_type" value="local" unless="$(arg remote)"/>
   <arg name="control_type" value="remote" if="$(arg remote)"/>
   <!-- parameters -->
@@ -35,8 +35,8 @@
     <!-- <include file="$(find whi_navigation_ux)/launch/NaviBOT_ux.launch"/> -->
   
     <!-- motion interface -->
-    <arg name="interface_file" value="NaviBOT_$(arg series)_$(arg model).launch" unless="$(arg fuse)"/>
-    <arg name="interface_file" value="NaviBOT_$(arg series)_$(arg model)_ekf.launch" if="$(arg fuse)"/>
+    <arg name="interface_file" value="NaviBOT_$(arg vehicle)_$(arg vehicle_model).launch" unless="$(arg fuse)"/>
+    <arg name="interface_file" value="NaviBOT_$(arg vehicle)_$(arg vehicle_model)_ekf.launch" if="$(arg fuse)"/>
     <include file="$(find whi_motion_interface)/launch/$(arg interface_file)">
       <arg name="robot_name" default="$(arg robot_name)"/>
       <arg name="remember" value="$(arg remember)"/>
@@ -46,9 +46,9 @@
     <!-- <include file="$(find whi_pose_registration)/launch/whi_pose_registration.launch">
       <arg name="robot_name" default="$(arg robot_name)"/>
     </include>-->
-    <!-- <include file="$(find whi_battery_monitor)/launch/whi_battery_monitor.launch">
+    <include file="$(find whi_battery_monitor)/launch/whi_battery_monitor.launch">
       <arg name="robot_name" default="$(arg robot_name)"/>
-    </include> -->
+    </include>
 
     <!-- AMCL -->
     <include file="$(find whi_navigation_stack)/launch/amcl_$(arg control_type).launch">
