@@ -40,7 +40,7 @@
     <arg name="interface_file" value="NaviBOT_combined.launch" unless="$(arg fuse)"/>
     <arg name="interface_file" value="NaviBOT_combined_ekf.launch" if="$(arg fuse)"/>
     <include file="$(find whi_motion_interface)/launch/$(arg interface_file)">
-      <arg name="robot_name" default="$(arg robot_name)"/>
+      <arg name="robot_name" value="$(arg robot_name)"/>
       <arg name="remember" value="$(arg remember)"/>
       <arg name="publish_state" value="false"/>
       <arg name="vehicle" value="$(arg vehicle)"/>
@@ -51,10 +51,10 @@
 
     <!-- battery monitor -->
     <!-- <include file="$(find whi_pose_registration)/launch/whi_pose_registration.launch">
-      <arg name="robot_name" default="$(arg robot_name)"/>
+      <arg name="robot_name" value="$(arg robot_name)"/>
     </include>-->
     <include file="$(find whi_battery_monitor)/launch/whi_battery_monitor.launch">
-      <arg name="robot_name" default="$(arg robot_name)"/>
+      <arg name="robot_name" value="$(arg robot_name)"/>
     </include>
 
     <!-- AMCL -->
