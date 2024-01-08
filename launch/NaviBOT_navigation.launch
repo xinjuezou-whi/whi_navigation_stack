@@ -59,7 +59,7 @@
     <!-- move_base -->
     <include file="$(find whi_navigation_stack)/launch/move_base_$(arg control_type).launch">
       <arg name="local_planner" value="$(arg local_planner)"/>
-      <arg name="model" value="$(arg model)"/>
+      <arg name="model" value="$(arg vehicle_model)"/>
       <arg name="robot_name" value="$(arg robot_name)"/>
     </include>
   </group>
