@@ -442,7 +442,7 @@ Visualization Manager:
       Charging state topic: charging_state
       Class: whi_rviz_plugins/Battery
       Color: 138; 226; 52
-      Enabled: true
+      Enabled: false
       History Length: 1
       Name: Battery
       Offsets:
@@ -455,9 +455,9 @@ Visualization Manager:
         Z: 0
       Show info panel: false
       Size: 1
-      Topic: /whi_02/battery_data
+      Topic: /whi_02/whi_battery_monitor/battery_data
       Unreliable: false
-      Value: true
+      Value: false
     - Battery info topic: /whi_02/whi_battery_monitor/battery_data
       Class: whi_rviz_plugins/Navi_state
       Enabled: true
