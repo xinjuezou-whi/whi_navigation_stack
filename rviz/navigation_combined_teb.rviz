@@ -111,53 +111,53 @@ Visualization Manager:
           Show Axes: false
           Show Trail: false
           Value: true
-        ur10e_base:
+        ur20_base:
           Alpha: 1
           Show Axes: false
           Show Trail: false
-        ur10e_base_link:
+        ur20_base_link:
           Alpha: 1
           Show Axes: false
           Show Trail: false
-        ur10e_base_link_inertia:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        ur10e_flange:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        ur10e_forearm_link:
+        ur20_base_link_inertia:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        ur10e_shoulder_link:
+        ur20_flange:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        ur20_forearm_link:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        ur10e_tool0:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        ur10e_upper_arm_link:
+        ur20_shoulder_link:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        ur10e_wrist_1_link:
+        ur20_tool0:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        ur20_upper_arm_link:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        ur10e_wrist_2_link:
+        ur20_wrist_1_link:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        ur10e_wrist_3_link:
+        ur20_wrist_2_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        ur20_wrist_3_link:
           Alpha: 1
           Show Axes: false
           Show Trail: false
@@ -461,12 +461,12 @@ Visualization Manager:
     - Battery info topic: /whi_02/whi_battery_monitor/battery_data
       Class: whi_rviz_plugins/Navi_state
       Enabled: true
-      Goal topic: goal
-      Motion state topic: /whi_02/motion_state
+      Goal topic: /whi_02/whi_move_base/current_goal
+      Motion state topic: /whi_02/NaviBOT/motion_state
       Name: Navi_state
       Odom topic: /whi_02/NaviBOT/controller/base_controller/odom
       Value: true
-      base_frame: base_link
+      base_frame: whi_02/base_link
     - Class: whi_rviz_plugins/Video_stream
       Device address: 0
       Enabled: false
