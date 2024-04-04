@@ -24,7 +24,7 @@
 
     <!-- LiDAR -->
     <!-- <include file="$(find delta_2b_lidar)/launch/delta_2b_lidar.launch"/> -->
-    <!--<include file="$(find sick_scan)/launch/sick_nav_2xx.launch"/>-->
+    <!-- <include file="$(find sick_scan)/launch/sick_nav_2xx.launch"/> -->
     <include file="$(find rplidar_ros)/launch/rplidar.launch">
       <arg name="screen_off" value="true"/>
       <arg name="frame_id" value="$(arg robot_name)/laser"/>
@@ -59,7 +59,9 @@
     <!-- move_base -->
     <include file="$(find whi_navigation_stack)/launch/move_base_$(arg control_type).launch">
       <arg name="local_planner" value="$(arg local_planner)"/>
-      <arg name="model" value="$(arg vehicle_model)"/>
+      <arg name="model" value="differential" if="$(eval vehicle_model.find('differential') != -1)"/>
+      <arg name="model" value="ackermann" if="$(eval vehicle_model.find('ackermann') != -1)"/>
+      <arg name="model" value="articulated" if="$(eval vehicle_model.find('articulated') != -1)"/>
       <arg name="robot_name" value="$(arg robot_name)"/>
     </include>
   </group>
