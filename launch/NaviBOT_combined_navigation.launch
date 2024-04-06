@@ -63,7 +63,9 @@
     <!-- move_base -->
     <include file="$(find whi_navigation_stack)/launch/move_base_$(arg control_type).launch">
       <arg name="local_planner" value="$(arg local_planner)"/>
-      <arg name="model" value="$(arg vehicle_model)"/>
+      <arg name="model" value="differential" if="$(eval vehicle_model.find('differential') != -1)"/>
+      <arg name="model" value="ackermann" if="$(eval vehicle_model.find('ackermann') != -1)"/>
+      <arg name="model" value="articulated" if="$(eval vehicle_model.find('articulated') != -1)"/>
       <arg name="robot_name" value="$(arg robot_name)"/>
     </include>
 
@@ -73,7 +75,7 @@
       <arg name="arm" value="$(arg arm)"/>
       <arg name="arm_model" value="$(arg arm_model)"/>
       <arg name="controller" value="fake"/>
-      <!-- <arg name="controller" value="ur10e"/> -->
+      <!-- <arg name="controller" value="$(arg arm)$(arg arm_model)"/> -->
       <arg name="fixed_frame" value="$(arg robot_name)/link_docker_arm"/>
       <arg name="vehicle" value="$(arg vehicle)"/>
       <arg name="vehicle_model" value="$(arg vehicle_model)"/>
