@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- arguments -->
+  <arg name="robot_name" default=""/>
+  <arg name="vehicle" default="L1"/>
+  <arg name="vehicle_model" default="differential"/>
+  <arg name="arm" default="ur"/>
+  <arg name="arm_model" default="10e"/>
+  <arg name="arm_ip" default="192.168.56.100"/>
+  <arg name="arm_port" default="29999"/>
+  <arg name="kinematics_config" default="/home/nvidia/ur5e_calibration.yaml"/>
+
+  <group ns="$(arg robot_name)/ur_combined">
+    <!-- ur driver bridge -->
+    <include file="$(find whi_ur_robot_driver_bridge)/launch/whi_ur_robot_driver_bridge.launch">
+      <arg name="vehicle" value="$(arg vehicle)"/>
+      <arg name="arm_model" value="$(arg arm)$(arg arm_model)"/>
+      <arg name="robot_ip" value="$(arg arm_ip)"/>
+      <arg name="script_sender_port" value="$(arg arm_port)"/>
+      <arg name="kinematics_config" value="$(arg kinematics_config)"/>
+    </include>
+    <!-- moveit_cpp bridge -->
+    <include file="$(find whi_moveit_cpp_bridge)/launch/whi_moveit_cpp_bridge.launch">
+      <arg name="robot_name" value="$(arg robot_name)"/>
+      <arg name="arm" value="$(arg arm)"/>
+      <arg name="arm_model" value="$(arg arm_model)"/>
+      <arg name="controller" value="fake" if="$(eval arg('arm_ip') == '')"/>
+      <arg name="controller" value="$(arg arm)$(arg arm_model)" unless="$(eval arg('arm_ip') == '')"/>
+      <arg name="fixed_frame" value="$(arg robot_name)/link_docker_arm"/>
+      <arg name="vehicle" value="$(arg vehicle)"/>
+      <arg name="vehicle_model" value="$(arg vehicle_model)"/>
+      <arg name="with_rviz" value="false"/>
+    </include>
+  </group>
+</launch>
