@@ -6,7 +6,7 @@ clearing_rotation_allowed: false
 base_local_planner: teb_local_planner/TebLocalPlannerROS
 
 TebLocalPlannerROS:
-  odom_topic: NaviBOT/controller/base_controller/odom
+  odom_topic: /$(arg robot_name)/NaviBOT/controller/base_controller/odom
   map_frame: map
 
 # Robot Configuration Parameters
@@ -23,8 +23,8 @@ TebLocalPlannerROS:
   footprint_model: # types: "point", "circular", "two_circles", "line", "polygon"
     type: line # point
     #radius: 0.2 # for type "circular"
-    line_start: [0.0, 0.0] # for type "line"
-    line_end: [-0.52, 0.0] # for type "line"
+    line_start: [0.25, 0.0] # for type "line"
+    line_end: [-0.25, 0.0] # for type "line"
     #front_offset: 0.2 # for type "two_circles"
     #front_radius: 0.2 # for type "two_circles"
     #rear_offset: 0.2 # for type "two_circles"

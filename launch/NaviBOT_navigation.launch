@@ -25,6 +25,9 @@
     <!-- LiDAR -->
     <!-- <include file="$(find delta_2b_lidar)/launch/delta_2b_lidar.launch"/> -->
     <!-- <include file="$(find sick_scan)/launch/sick_nav_2xx.launch"/> -->
+    <!-- <include file="$(find lakibeam1)/launch/lakibeam1_scan.launch">
+      <arg name="frame_id" value="$(arg robot_name)/laser"/>
+    </include> -->
     <include file="$(find rplidar_ros)/launch/rplidar.launch">
       <arg name="screen_off" value="true"/>
       <arg name="frame_id" value="$(arg robot_name)/laser"/>
