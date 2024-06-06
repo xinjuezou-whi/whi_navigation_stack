@@ -1,0 +1,4 @@
+rc_state_topic: whi_rc_bridge/rc_state
+align_pattern: true
+registration_action: pose_registration
+registration_max_try: 3

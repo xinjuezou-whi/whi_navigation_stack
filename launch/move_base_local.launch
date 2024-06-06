@@ -15,6 +15,7 @@
     <rosparam file="$(find whi_navigation_stack)/param/global_costmap_params.yaml" command="load" subst_value="true"/>
     <rosparam file="$(find whi_navigation_stack)/param/local_costmap_params.yaml" command="load" subst_value="true"/>
     <rosparam file="$(find whi_navigation_stack)/param/global_planner_params.yaml" command="load"/>
-    <rosparam file="$(find whi_navigation_stack)/param/$(arg local_planner_file)" command="load"/>
+    <rosparam file="$(find whi_navigation_stack)/param/$(arg local_planner_file)" command="load" subst_value="true"/>
+    <rosparam file="$(find whi_navigation_stack)/param/whi_move_base_params.yaml" command="load" subst_value="true"/>
   </node>
 </launch>
