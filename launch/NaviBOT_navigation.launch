@@ -46,9 +46,9 @@
     </include>
 
     <!-- pose registration server -->
-    <!-- <include file="$(find whi_pose_registration)/launch/whi_pose_registration.launch">
+    <include file="$(find whi_pose_registration)/launch/whi_pose_registration.launch">
       <arg name="robot_name" value="$(arg robot_name)"/>
-    </include> -->
+    </include>
     <!-- battery monitor -->
     <include file="$(find whi_battery_monitor)/launch/whi_battery_monitor.launch">
       <arg name="robot_name" value="$(arg robot_name)"/>
