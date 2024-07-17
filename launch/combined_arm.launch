@@ -8,7 +8,7 @@
   <arg name="arm_model" default="10e"/>
   <arg name="arm_ip" default="192.168.56.100"/>
   <arg name="arm_port" default="29999"/>
-  <arg name="kinematics_config" default="/home/nvidia/ur5e_calibration.yaml"/>
+  <arg name="kinematics_config" default="/home/nvidia/$(arg arm)$(arg arm_model)_calibration.yaml"/>
 
   <group ns="$(arg robot_name)/ur_combined">
     <!-- ur driver bridge -->
