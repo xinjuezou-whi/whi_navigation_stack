@@ -89,6 +89,9 @@
     <arg name="kinematics_config" value="$(arg kinematics_config)"/>
   </include>
 
+  <!-- inspection -->
+  <include file="$(find whi_pgnd_inspection_tensorrt)/launch/whi_pgnd_inspection_tensorrt.launch"/>
+
   <!-- rviz -->
   <group if="$(arg with_rviz)">
     <arg name="config_file" value="navigation_combined_$(arg local_planner).rviz"/>
