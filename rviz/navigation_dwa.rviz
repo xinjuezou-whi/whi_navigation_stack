@@ -6,8 +6,10 @@ Panels:
       Expanded:
         - /TF1/Frames1
         - /TF1/Tree1
+        - /Local Map1/Polygon1
+        - /Local Map1/Planner1
       Splitter Ratio: 0.49916526675224304
-    Tree Height: 135
+    Tree Height: 114
   - Class: rviz/Selection
     Name: Selection
   - Class: rviz/Tool Properties
@@ -22,7 +24,6 @@ Panels:
     Name: Views
     Splitter Ratio: 0.5
   - Class: rviz/Time
-    Experimental: false
     Name: Time
     SyncMode: 0
     SyncSource: LaserScan
@@ -65,12 +66,6 @@ Visualization Manager:
           Alpha: 1
           Show Axes: false
           Show Trail: false
-          Value: true
-        base_plate:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
         battery:
           Alpha: 1
           Show Axes: false
@@ -86,27 +81,50 @@ Visualization Manager:
           Show Axes: false
           Show Trail: false
           Value: true
-        left_wheel:
+        link_left_front_wheel:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        right_wheel:
+        link_left_rear_wheel:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        link_right_front_wheel:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        link_right_rear_wheel:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        plate_base:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        plate_cover:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
       Name: RobotModel
-      Robot Description: whi_02/robot_description
-      TF Prefix: whi_02
+      Robot Description: whi/robot_description
+      TF Prefix: whi
       Update Interval: 0
       Value: true
       Visual Enabled: true
     - Class: rviz/TF
       Enabled: false
+      Filter (blacklist): ""
+      Filter (whitelist): ""
       Frame Timeout: 15
       Frames:
         All Enabled: false
+      Marker Alpha: 1
       Marker Scale: 1
       Name: TF
       Show Arrows: true
@@ -139,7 +157,7 @@ Visualization Manager:
       Size (Pixels): 3
       Size (m): 0.030000001192092896
       Style: Flat Squares
-      Topic: /whi_02/scan
+      Topic: /whi/scan
       Unreliable: false
       Use Fixed Frame: true
       Use rainbow: true
@@ -150,7 +168,7 @@ Visualization Manager:
       Draw Behind: false
       Enabled: true
       Name: Map
-      Topic: /whi_02/map
+      Topic: /whi/map
       Unreliable: false
       Use Timestamp: false
       Value: true
@@ -171,10 +189,11 @@ Visualization Manager:
         Z: 0
       Pose Color: 255; 85; 255
       Pose Style: None
+      Queue Size: 10
       Radius: 0.029999999329447746
       Shaft Diameter: 0.10000000149011612
       Shaft Length: 0.10000000149011612
-      Topic: /whi_02/whi_move_base/NavfnROS/plan
+      Topic: /whi/whi_move_base/NavfnROS/plan
       Unreliable: false
       Value: true
     - Class: rviz/Group
@@ -185,7 +204,7 @@ Visualization Manager:
           Draw Behind: true
           Enabled: true
           Name: Costmap
-          Topic: /whi_02/whi_move_base/global_costmap/costmap
+          Topic: /whi/whi_move_base/global_costmap/costmap
           Unreliable: false
           Use Timestamp: false
           Value: true
@@ -206,10 +225,11 @@ Visualization Manager:
             Z: 0
           Pose Color: 255; 85; 255
           Pose Style: None
+          Queue Size: 10
           Radius: 0.029999999329447746
           Shaft Diameter: 0.10000000149011612
           Shaft Length: 0.10000000149011612
-          Topic: /whi_02/whi_move_base/DWAPlannerROS/global_plan
+          Topic: /whi/whi_move_base/DWAPlannerROS/global_plan
           Unreliable: false
           Value: true
       Enabled: true
@@ -221,7 +241,8 @@ Visualization Manager:
           Color: 0; 0; 0
           Enabled: true
           Name: Polygon
-          Topic: /whi_02/whi_move_base/local_costmap/footprint
+          Queue Size: 10
+          Topic: /whi/whi_move_base/local_costmap/footprint
           Unreliable: false
           Value: true
         - Alpha: 0.699999988079071
@@ -230,7 +251,7 @@ Visualization Manager:
           Draw Behind: false
           Enabled: true
           Name: Costmap
-          Topic: /whi_02/whi_move_base/local_costmap/costmap
+          Topic: /whi/whi_move_base/local_costmap/costmap
           Unreliable: false
           Use Timestamp: false
           Value: true
@@ -251,10 +272,11 @@ Visualization Manager:
             Z: 0
           Pose Color: 255; 85; 255
           Pose Style: None
+          Queue Size: 10
           Radius: 0.029999999329447746
           Shaft Diameter: 0.10000000149011612
           Shaft Length: 0.10000000149011612
-          Topic: /whi_02/whi_move_base/DWAPlannerROS/local_plan
+          Topic: /whi/whi_move_base/DWAPlannerROS/local_plan
           Unreliable: false
           Value: true
       Enabled: true
@@ -269,10 +291,11 @@ Visualization Manager:
       Head Length: 0.07000000029802322
       Head Radius: 0.029999999329447746
       Name: Amcl Particles
+      Queue Size: 10
       Shaft Length: 0.23000000417232513
       Shaft Radius: 0.009999999776482582
       Shape: Arrow (Flat)
-      Topic: /whi_02/particlecloud
+      Topic: /whi/particlecloud
       Unreliable: false
       Value: true
     - Alpha: 1
@@ -284,35 +307,45 @@ Visualization Manager:
       Head Length: 0.30000001192092896
       Head Radius: 0.10000000149011612
       Name: Goal
+      Queue Size: 10
       Shaft Length: 0.5
       Shaft Radius: 0.05000000074505806
       Shape: Arrow
-      Topic: /whi_02/whi_move_base/current_goal
+      Topic: /whi/whi_move_base/current_goal
       Unreliable: false
       Value: true
     - Class: whi_rviz_plugins/Navi_waypoints
       ETA Font Color: 255; 255; 255
       ETA Font Size: 1
       Enabled: true
+      Goal xy tolerance: 0.15000000596046448
+      Goal yaw tolerance: 0.15000000596046448
       Marker Color: 0; 255; 0
       Marker Height: 1
       Marker Size: 1
+      Max recovery try count: 3
       Mode: Local
+      Motion state topic: motion_state
       Name: Navi_waypoints
+      Remote controller state topic: rc_state
       Show ETA: true
+      Stuck timeout(s): 10
       Value: true
+      base_frame: base_link
     - Angular step: 0.10000000149011612
       Class: whi_rviz_plugins/Teleop
-      Enable teleop: true
+      Enable teleop: false
       Enabled: true
       Linear step: 0.009999999776482582
       Max angular: 1.5700000524520874
       Max linear: 1.5
       Min angular: 0.10000000149011612
       Min linear: 0.07999999821186066
+      Motion state topic: /whi/NaviBOT/motion_state
       Name: Teleop
       Publish frequency(Hz): 5
-      Twist message topic: whi_02/cmd_vel
+      Remote controller state topic: /whi/whi_rc_bridge/rc_state
+      Twist message topic: whi/cmd_vel
       Value: true
     - Class: whi_rviz_plugins/Video_stream
       Device address: 0
@@ -350,6 +383,7 @@ Visualization Manager:
       Keep: 100
       Name: Odometry
       Position Tolerance: 0.10000000149011612
+      Queue Size: 10
       Shape:
         Alpha: 1
         Axes Length: 1
@@ -360,7 +394,7 @@ Visualization Manager:
         Shaft Length: 1
         Shaft Radius: 0.05000000074505806
         Value: Arrow
-      Topic: /whi_02/NaviBOT/controller/base_controller/odom
+      Topic: /whi/NaviBOT/controller/base_controller/odom
       Unreliable: false
       Value: false
     - Alpha: 1
@@ -378,9 +412,10 @@ Visualization Manager:
         X: 0
         Y: 90
         Z: 0
+      Queue Size: 10
       Show info panel: false
       Size: 1
-      Topic: /whi_02/battery_data
+      Topic: /whi/whi_battery_monitor/battery_data
       Unreliable: false
       Value: true
     - Alpha: 1
@@ -392,49 +427,25 @@ Visualization Manager:
       Head Length: 0.30000001192092896
       Head Radius: 0.10000000149011612
       Name: Pose
+      Queue Size: 10
       Shaft Length: 1
       Shaft Radius: 0.05000000074505806
       Shape: Arrow
-      Topic: /whi_02/stage_target
+      Topic: /whi/whi_move_base/current_goal
       Unreliable: false
       Value: true
-    - Class: whi_rviz_plugins/Navi_state
+    - Battery info topic: /whi/whi_battery_monitor/battery_data
+      Class: whi_rviz_plugins/Navi_state
       Enabled: true
-      Goal topic: /whi_02/whi_move_base/current_goal
-      Motion interface topic: motion_interface
+      Goal topic: /whi/whi_move_base/current_goal
+      IMU topic: /whi/whi_imu/imu_data
+      Motion state topic: /whi/NaviBOT/motion_state
       Name: Navi_state
       Odom topic: /whi_02/NaviBOT/controller/base_controller/odom
+      Remote controller state topic: /whi/whi_rc_bridge/rc_state
       Value: true
-      baselink frame: whi_02/base_link
-    - Background Color: 48; 48; 48
-      Class: whi_rviz_plugins/Navi_robot_model_viewer
-      Enabled: true
-      Fixed Frame: whi_02/base_link
-      Name: Navi_robot_model_viewer
-      Robot Description: whi_02/robot_description
-      TF Prefix: whi_02
-      Value: true
-      robot_model_viewer:
-        Class: rviz/Orbit
-        Distance: 2.4508087635040283
-        Enable Stereo Rendering:
-          Stereo Eye Separation: 0.05999999865889549
-          Stereo Focal Distance: 1
-          Swap Stereo Eyes: false
-          Value: false
-        Focal Point:
-          X: -0.18673095107078552
-          Y: 0.004919187165796757
-          Z: 0.2659913897514343
-        Focal Shape Fixed Size: true
-        Focal Shape Size: 0.05000000074505806
-        Invert Z Axis: false
-        Name: Current View
-        Near Clip Distance: 0.009999999776482582
-        Pitch: 0.4153982102870941
-        Target Frame: <Fixed Frame>
-        Value: Orbit (rviz)
-        Yaw: 0.8653982281684875
+      base_frame: whi/base_link
+      manipulator state topic: /whi/NaviBOT/motion_state
   Enabled: true
   Global Options:
     Background Color: 48; 48; 48
@@ -449,16 +460,16 @@ Visualization Manager:
     - Class: rviz/Select
     - Class: rviz/SetInitialPose
       Theta std deviation: 0.2617993950843811
-      Topic: whi_02/initialpose
+      Topic: whi/initialpose
       X std deviation: 0.5
       Y std deviation: 0.5
     - Class: rviz/SetGoal
-      Topic: whi_02/move_base_simple/goal
+      Topic: whi/move_base_simple/goal
     - Class: rviz/Measure
   Value: true
   Views:
     Current:
-      Angle: -1.5900001525878906
+      Angle: -0.010000105015933514
       Class: rviz/TopDownOrtho
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
@@ -468,25 +479,22 @@ Visualization Manager:
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Scale: 22.308616638183594
+      Scale: 82.01469421386719
       Target Frame: <Fixed Frame>
-      Value: TopDownOrtho (rviz)
-      X: 21.53500747680664
-      Y: 0.7584507465362549
+      X: 11.356123924255371
+      Y: 3.3028595447540283
     Saved: ~
 Window Geometry:
   Displays:
     collapsed: false
-  Height: 1056
+  Height: 1016
   Hide Left Dock: false
   Hide Right Dock: true
-  Navi_robot_model_viewer:
-    collapsed: false
   Navi_state:
     collapsed: false
   Navi_waypoints:
     collapsed: false
-  QMainWindow State: 000000ff00000000fd0000000400000000000002590000032cfc0200000007fb0000001200530065006c0065006300740069006f006e00000001e10000009b0000005c00fffffffb000000120056006900650077007300200054006f006f02000001df000002110000018500000122fb000000200054006f006f006c002000500072006f0070006500720074006900650073003203000002880000011d000002210000017afb000000100044006900730070006c006100790073010000002700000112000000c900fffffffb0000000a0049006d0061006700650000000317000000cc0000000000000000fb0000000a0049006d0061006700650000000330000000ce0000000000000000fc0000013f00000214000001870100001cfa000000010100000004fb000000180056006900640065006f005f00730074007200650061006d0100000000ffffffff0000009300fffffffb0000002e004e006100760069005f0072006f0062006f0074005f006d006f00640065006c005f0076006900650077006500720100000000ffffffff000000e700fffffffb0000001c004e006100760069005f0077006100790070006f0069006e007400730100000000000002590000025900fffffffb0000000c00540065006c0065006f00700100000000ffffffff0000015e00ffffff000000010000010f0000035dfc0200000002fb0000000a0056006900650077007300000000270000035d000000a400fffffffb0000001200530065006c0065006300740069006f006e010000025a000000b200000000000000000000000200000490000000a9fc0100000001fb0000000a00560069006500770073030000004e00000080000002e100000197000000030000073f000000aafc0100000003fc000000000000073f000002eb00fffffffa000000000200000003fb00000014004e006100760069005f007300740061007400650100000000ffffffff0000008d00fffffffb0000001e0054006f006f006c002000500072006f007000650072007400690065007301000003a70000005c0000005c00fffffffb0000000800540069006d00650100000000ffffffff0000003900fffffffb0000001e0054006f006f006c002000500072006f007000650072007400690065007301000000000000073f0000000000000000fb0000000800540069006d00650100000000000004500000000000000000000004e00000032c00000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
+  QMainWindow State: 000000ff00000000fd000000040000000000000259000002eefc0200000007fb0000001200530065006c0065006300740069006f006e00000001e10000009b0000005c00fffffffb000000120056006900650077007300200054006f006f02000001df000002110000018500000122fb000000200054006f006f006c002000500072006f0070006500720074006900650073003203000002880000011d000002210000017afb000000100044006900730070006c006100790073010000003d000000fd000000c900fffffffb0000000a0049006d0061006700650000000317000000cc0000000000000000fb0000000a0049006d0061006700650000000330000000ce0000000000000000fc00000140000001eb000001870100001cfa000000030100000004fb000000180056006900640065006f005f00730074007200650061006d0100000000ffffffff0000009300fffffffb0000002e004e006100760069005f0072006f0062006f0074005f006d006f00640065006c005f0076006900650077006500720000000000ffffffff0000000000000000fb0000001c004e006100760069005f0077006100790070006f0069006e007400730100000000000002590000025900fffffffb0000000c00540065006c0065006f00700100000000ffffffff0000015e00ffffff000000010000010f0000035dfc0200000002fb0000000a0056006900650077007300000000270000035d000000a400fffffffb0000001200530065006c0065006300740069006f006e010000025a000000b200000000000000000000000200000490000000a9fc0100000001fb0000000a00560069006500770073030000004e00000080000002e1000001970000000300000738000000aafc0100000003fc0000000000000738000003c400fffffffa000000000200000003fb00000014004e006100760069005f007300740061007400650100000000ffffffff0000008d00fffffffb0000001e0054006f006f006c002000500072006f007000650072007400690065007301000003a70000005c0000005c00fffffffb0000000800540069006d00650100000000ffffffff0000003900fffffffb0000001e0054006f006f006c002000500072006f007000650072007400690065007301000000000000073f0000000000000000fb0000000800540069006d00650100000000000004500000000000000000000004d9000002ee00000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
   Selection:
     collapsed: false
   Teleop:
@@ -499,6 +507,6 @@ Window Geometry:
     collapsed: false
   Views:
     collapsed: true
-  Width: 1855
-  X: 65
-  Y: 24
+  Width: 1848
+  X: 72
+  Y: 27
