@@ -8,9 +8,10 @@
   <arg name="arm_model" default="10e"/>
   <arg name="arm_ip" default="192.168.56.100"/>
   <arg name="arm_port" default="29999"/>
-  <arg name="kinematics_config" default="/home/nvidia/$(arg arm)$(arg arm_model)_calibration.yaml"/>
+  <arg name="kinematics_config" default="/home/nvidia/$(arg arm)$(arg arm_model)_calibration.yaml" if="$(eval arm.find('ur') != -1)"/>
 
-  <group ns="$(arg robot_name)/ur_combined">
+  // ur arm
+  <group ns="$(arg robot_name)/ur_combined" if="$(eval arm.find('ur') != -1)">
     <!-- ur driver bridge -->
     <include file="$(find whi_ur_robot_driver_bridge)/launch/whi_ur_robot_driver_bridge.launch">
       <arg name="vehicle" value="$(arg vehicle)"/>
@@ -26,7 +27,28 @@
       <arg name="arm_model" value="$(arg arm_model)"/>
       <arg name="controller" value="fake" if="$(eval arg('arm_ip') == '')"/>
       <arg name="controller" value="$(arg arm)$(arg arm_model)" unless="$(eval arg('arm_ip') == '')"/>
-      <arg name="fixed_frame" value="$(arg robot_name)/link_docker_arm"/>
+      <arg name="vehicle" value="$(arg vehicle)"/>
+      <arg name="vehicle_model" value="$(arg vehicle_model)"/>
+      <arg name="with_rviz" value="false"/>
+    </include>
+  </group>
+
+  // jaka arm
+  <group ns="$(arg robot_name)/jaka_combined" if="$(eval arm.find('jaka') != -1)">
+    <!-- arm interface -->
+    <include file="$(find whi_arm_interface)/launch/whi_arm_hardware_interface_combined.launch">
+      <arg name="arm" value="$(arg arm)"/>
+      <arg name="arm_model" value="$(arg arm_model)"/>
+      <arg name="vehicle" value="$(arg vehicle)"/>
+      <arg name="vehicle_model" value="$(arg vehicle_model)"/>
+    </include>
+    <!-- moveit_cpp bridge -->
+    <include file="$(find whi_moveit_cpp_bridge)/launch/whi_moveit_cpp_bridge.launch">
+      <arg name="robot_name" value="$(arg robot_name)"/>
+      <arg name="arm" value="$(arg arm)"/>
+      <arg name="arm_model" value="$(arg arm_model)"/>
+      <arg name="controller" value="fake" if="$(eval arg('arm_ip') == '')"/>
+      <arg name="controller" value="$(arg arm)_$(arg arm_model)" unless="$(eval arg('arm_ip') == '')"/>
       <arg name="vehicle" value="$(arg vehicle)"/>
       <arg name="vehicle_model" value="$(arg vehicle_model)"/>
       <arg name="with_rviz" value="false"/>

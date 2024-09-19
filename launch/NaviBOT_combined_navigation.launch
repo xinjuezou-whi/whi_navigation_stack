@@ -86,7 +86,7 @@
     <arg name="arm_model" value="$(arg arm_model)"/>
     <arg name="arm_ip" value="$(arg arm_ip)"/>
     <arg name="arm_port" value="$(arg arm_port)"/>
-    <arg name="kinematics_config" value="$(arg kinematics_config)"/>
+    <arg name="kinematics_config" value="$(arg kinematics_config)" if="$(eval arm.find('ur') != -1)"/>
   </include>
 
   <!-- inspection -->
