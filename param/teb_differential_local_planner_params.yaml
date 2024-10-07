@@ -1,4 +1,4 @@
-controller_frequency: 8.0
+controller_frequency: 10.0
 # params for move_base
 # backup/escape behaviors provided by the navigation stack must be turned off or replaced, since they do not support car-like robots.
 recovery_behavior_enabled: true
@@ -32,13 +32,13 @@ TebLocalPlannerROS:
     #vertices: [ [-0.115, -0.092], [0.115, -0.04], [0.115, 0.04], [-0.115, 0.092] ] # for type "polygon"
 
 # Goal Tolerance Parameters
-  xy_goal_tolerance: 0.2
-  yaw_goal_tolerance: 0.1
+  xy_goal_tolerance: 0.15 #0.2
+  yaw_goal_tolerance: 0.05 #0.1
   free_goal_vel: false
   
 # Trajectory Configuration Parameters
   dt_ref: 0.3
-  dt_hysteresis: 0.1
+  dt_hysteresis: 0.06 #0.1
   min_samples: 3
   global_plan_overwrite_orientation: true
   global_plan_viapoint_sep: -0.1
