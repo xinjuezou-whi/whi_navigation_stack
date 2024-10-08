@@ -53,4 +53,3 @@
     <param name="tf_map_scanmatch_transform_frame_name" value="$(arg tf_map_scanmatch_transform_frame_name)"/>
   </node>
 </launch>
-
