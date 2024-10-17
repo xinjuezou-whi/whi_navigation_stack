@@ -4,6 +4,7 @@
   <arg name="robot_name" default="whi"/>
   <arg name="vehicle" default="L1"/>
   <arg name="vehicle_model" default="differential"/>
+  <arg name="fuse" default="true"/>
   <arg name="record_bag" default="false"/>
 
   <param name="use_sim_time" value="false"/>
@@ -21,8 +22,9 @@
     </include> -->
 
     <!--- robot configuration -->
-    <!-- <include file="$(find whi_motion_interface)/launch/NaviBOT.launch"> -->
-    <include file="$(find whi_motion_interface)/launch/NaviBOT_ekf.launch">
+    <arg name="robot_launch" value="NaviBOT_ekf.launch" if="$(arg fuse)"/>
+    <arg name="robot_launch" value="NaviBOT.launch" unless="$(arg fuse)"/>
+    <include file="$(find whi_motion_interface)/launch/$(arg robot_launch)">
       <arg name="robot_name" value="$(arg robot_name)"/>
       <arg name="vehicle" value="$(arg vehicle)"/>
       <arg name="vehicle_model" value="$(arg vehicle_model)"/>
@@ -30,10 +32,12 @@
   </group>
 
   <group unless="$(arg record_bag)">
+    <arg name="robot_lua" value="backpack_2d_NaviBOT_ekf.lua" if="$(arg fuse)"/>
+    <arg name="robot_lua" value="backpack_2d_NaviBOT.lua" unless="$(arg fuse)"/>
     <node name="cartographer_node" pkg="cartographer_ros"
         type="cartographer_node" args="
             -configuration_directory $(find cartographer_ros)/configuration_files
-            -configuration_basename backpack_2d_NaviBOT.lua"
+            -configuration_basename $(arg robot_lua)"
         output="screen">
     </node>
 
