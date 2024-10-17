@@ -10,7 +10,7 @@
   <arg name="arm_port" default="29999"/>
   <arg name="kinematics_config" default="/home/nvidia/$(arg arm)$(arg arm_model)_calibration.yaml" if="$(eval arm.find('ur') != -1)"/>
 
-  // ur arm
+  <!-- ur arm -->
   <group ns="$(arg robot_name)/ur_combined" if="$(eval arm.find('ur') != -1)">
     <!-- ur driver bridge -->
     <include file="$(find whi_ur_robot_driver_bridge)/launch/whi_ur_robot_driver_bridge.launch">
@@ -33,7 +33,7 @@
     </include>
   </group>
 
-  // jaka arm
+  <!-- jaka arm -->
   <group ns="$(arg robot_name)/jaka_combined" if="$(eval arm.find('jaka') != -1)">
     <!-- arm interface -->
     <include file="$(find whi_arm_interface)/launch/whi_arm_hardware_interface_combined.launch">

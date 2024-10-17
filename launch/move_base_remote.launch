@@ -8,6 +8,9 @@
     if="$(eval arg('local_planner') == 'dwa')"/>
   <arg name="local_planner_file" default="$(arg local_planner)_$(arg model)_local_planner_params.yaml"
     if="$(eval arg('local_planner') == 'teb')"/>
+  <arg name="fuse" default="false"/>
+  <arg name="odom_topic" default="odometry/filtered" if="$(arg fuse)"/>
+  <arg name="odom_topic" default="NaviBOT/controller/base_controller/odom" unless="$(arg fuse)"/>
 
   <node pkg="whi_move_base" type="whi_move_base" respawn="false" name="whi_move_base" output="screen">
     <rosparam file="$(find whi_navigation_stack)/param/costmap_common_params.yaml" command="load" subst_value="true" ns="global_costmap"/>
@@ -15,7 +18,8 @@
     <rosparam file="$(find whi_navigation_stack)/param/global_costmap_params.yaml" command="load" subst_value="true"/>
     <rosparam file="$(find whi_navigation_stack)/param/local_costmap_params.yaml" command="load" subst_value="true"/>
     <rosparam file="$(find whi_navigation_stack)/param/global_planner_params.yaml" command="load"/>
-    <rosparam file="$(find whi_navigation_stack)/param/$(arg local_planner_file)" command="load"/>
+    <rosparam file="$(find whi_navigation_stack)/param/$(arg local_planner_file)" command="load" subst_value="true"/>
+    <rosparam file="$(find whi_navigation_stack)/param/whi_move_base_params.yaml" command="load" subst_value="true"/>
 
     <remap from="map" to="/map"/>
   </node>

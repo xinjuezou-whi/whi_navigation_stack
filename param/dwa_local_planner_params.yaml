@@ -5,7 +5,7 @@ clearing_rotation_allowed: false
 base_local_planner: dwa_local_planner/DWAPlannerROS
 
 DWAPlannerROS:
-  odom_topic: NaviBOT/controller/base_controller/odom
+  odom_topic: $(arg odom_topic)
   use_dwa: true
 
 # Robot Configuration Parameters

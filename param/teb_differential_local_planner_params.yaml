@@ -6,7 +6,7 @@ clearing_rotation_allowed: false
 base_local_planner: teb_local_planner/TebLocalPlannerROS
 
 TebLocalPlannerROS:
-  odom_topic: /$(arg robot_name)/NaviBOT/controller/base_controller/odom
+  odom_topic: $(arg odom_topic)
   map_frame: map
 
 # Robot Configuration Parameters

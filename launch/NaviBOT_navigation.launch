@@ -67,6 +67,7 @@
       <arg name="model" value="ackermann" if="$(eval vehicle_model.find('ackermann') != -1)"/>
       <arg name="model" value="articulated" if="$(eval vehicle_model.find('articulated') != -1)"/>
       <arg name="robot_name" value="$(arg robot_name)"/>
+      <arg name="fuse" value="$(arg fuse)"/>
     </include>
   </group>
 

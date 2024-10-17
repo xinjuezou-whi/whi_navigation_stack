@@ -7,9 +7,8 @@ Panels:
         - /Global Options1
         - /Submaps1
         - /Trajectories1
-        - /Constraints1
       Splitter Ratio: 0.6006709933280945
-    Tree Height: 483
+    Tree Height: 367
   - Class: rviz/Selection
     Name: Selection
   - Class: rviz/Tool Properties
@@ -27,7 +26,9 @@ Panels:
   - Class: rviz/Time
     Name: Time
     SyncMode: 0
-    SyncSource: ""
+    SyncSource: LaserScan
+  - Class: whi_rviz_plugins/Map_saver
+    Name: Map_saver
 Preferences:
   PromptSaveOnExit: true
 Toolbars:
@@ -60,6 +61,8 @@ Visualization Manager:
       Frame Timeout: 15
       Frames:
         All Enabled: true
+        map:
+          Value: true
         whi/base_link:
           Value: true
         whi/battery:
@@ -89,25 +92,26 @@ Visualization Manager:
       Show Axes: true
       Show Names: true
       Tree:
-        whi/odom:
-          whi/base_link:
-            whi/plate_base:
-              whi/battery:
-                {}
-              whi/imu:
-                {}
-              whi/laser:
-                {}
-              whi/link_left_front_wheel:
-                {}
-              whi/link_left_rear_wheel:
-                {}
-              whi/link_right_front_wheel:
-                {}
-              whi/link_right_rear_wheel:
-                {}
-              whi/plate_cover:
-                {}
+        map:
+          whi/odom:
+            whi/base_link:
+              whi/plate_base:
+                whi/battery:
+                  {}
+                whi/imu:
+                  {}
+                whi/laser:
+                  {}
+                whi/link_left_front_wheel:
+                  {}
+                whi/link_left_rear_wheel:
+                  {}
+                whi/link_right_front_wheel:
+                  {}
+                whi/link_right_rear_wheel:
+                  {}
+                whi/plate_cover:
+                  {}
       Update Interval: 0
       Value: true
     - Alpha: 1
@@ -186,6 +190,10 @@ Visualization Manager:
       Submaps:
         All: true
         All Submap Pose Markers: true
+        Trajectory 0:
+          0.7: true
+          Submap Pose Markers: true
+          Value: true
       Topic: /submap_list
       Tracking frame: whi/base_link
       Unreliable: false
@@ -223,7 +231,7 @@ Visualization Manager:
       Marker Topic: /trajectory_node_list
       Name: Trajectories
       Namespaces:
-        {}
+        Trajectory 0: true
       Queue Size: 100
       Value: true
     - Class: rviz/MarkerArray
@@ -235,13 +243,13 @@ Visualization Manager:
       Queue Size: 100
       Value: true
     - Class: rviz/MarkerArray
-      Enabled: true
+      Enabled: false
       Marker Topic: /constraint_list
       Name: Constraints
       Namespaces:
         {}
       Queue Size: 100
-      Value: true
+      Value: false
     - Angular step: 0.10000000149011612
       Class: whi_rviz_plugins/Teleop
       Enable teleop: true
@@ -249,7 +257,7 @@ Visualization Manager:
       Linear step: 0.009999999776482582
       Max angular: 1.5700000524520874
       Max linear: 1.5
-      Min angular: 0.009999999776482582
+      Min angular: 0
       Min linear: 0.07999999821186066
       Motion state topic: motion_state
       Name: Teleop
@@ -322,7 +330,7 @@ Visualization Manager:
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Scale: 10.235966682434082
+      Scale: 43.38749694824219
       Target Frame: <Fixed Frame>
       X: -1.1867461204528809
       Y: -0.44427675008773804
@@ -333,7 +341,9 @@ Window Geometry:
   Height: 1016
   Hide Left Dock: false
   Hide Right Dock: true
-  QMainWindow State: 000000ff00000000fd0000000400000000000001c50000035afc0200000009fb0000001200530065006c0065006300740069006f006e00000001e10000009b0000005c00fffffffb0000001e0054006f006f006c002000500072006f007000650072007400690065007302000001ed000001df00000185000000a3fb000000120056006900650077007300200054006f006f02000001df000002110000018500000122fb000000200054006f006f006c002000500072006f0070006500720074006900650073003203000002880000011d000002210000017afb000000100044006900730070006c006100790073010000003d0000026e000000c900fffffffb0000002000730065006c0065006300740069006f006e00200062007500660066006500720200000138000000aa0000023a00000294fb00000014005700690064006500530074006500720065006f02000000e6000000d2000003ee0000030bfb0000000c004b0069006e0065006300740200000186000001060000030c00000261fb0000000c00540065006c0065006f007001000002b1000000e6000000e600ffffff000000010000010f0000035afc0200000003fb0000001e0054006f006f006c002000500072006f00700065007200740069006500730100000041000000780000000000000000fb0000000a00560069006500770073000000003d0000035a000000a400fffffffb0000001200530065006c0065006300740069006f006e010000025a000000b200000000000000000000000200000490000000a9fc0100000001fb0000000a00560069006500770073030000004e00000080000002e10000019700000003000007380000003efc0100000002fb0000000800540069006d0065010000000000000738000003bc00fffffffb0000000800540069006d006501000000000000045000000000000000000000056d0000035a00000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
+  Map_saver:
+    collapsed: false
+  QMainWindow State: 000000ff00000000fd0000000400000000000001c50000035afc020000000afb0000001200530065006c0065006300740069006f006e00000001e10000009b0000005c00fffffffb0000001e0054006f006f006c002000500072006f007000650072007400690065007302000001ed000001df00000185000000a3fb000000120056006900650077007300200054006f006f02000001df000002110000018500000122fb000000200054006f006f006c002000500072006f0070006500720074006900650073003203000002880000011d000002210000017afb000000100044006900730070006c006100790073010000003d000001fa000000c900fffffffb0000002000730065006c0065006300740069006f006e00200062007500660066006500720200000138000000aa0000023a00000294fb00000014005700690064006500530074006500720065006f02000000e6000000d2000003ee0000030bfb0000000c004b0069006e0065006300740200000186000001060000030c00000261fb0000000c00540065006c0065006f0070010000023d000000e6000000e600fffffffb00000012004d00610070005f0073006100760065007201000003290000006e0000006e00ffffff000000010000010f0000035afc0200000003fb0000001e0054006f006f006c002000500072006f00700065007200740069006500730100000041000000780000000000000000fb0000000a00560069006500770073000000003d0000035a000000a400fffffffb0000001200530065006c0065006300740069006f006e010000025a000000b200000000000000000000000200000490000000a9fc0100000001fb0000000a00560069006500770073030000004e00000080000002e10000019700000003000007380000003efc0100000002fb0000000800540069006d0065010000000000000738000003bc00fffffffb0000000800540069006d006501000000000000045000000000000000000000056d0000035a00000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
   Selection:
     collapsed: false
   Teleop:
