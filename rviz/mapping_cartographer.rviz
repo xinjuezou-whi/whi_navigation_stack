@@ -191,7 +191,7 @@ Visualization Manager:
         All: true
         All Submap Pose Markers: true
         Trajectory 0:
-          0.7: true
+          0.5: true
           Submap Pose Markers: true
           Value: true
       Topic: /submap_list
@@ -257,7 +257,7 @@ Visualization Manager:
       Linear step: 0.009999999776482582
       Max angular: 1.5700000524520874
       Max linear: 1.5
-      Min angular: 0
+      Min angular: 0.10000000149011612
       Min linear: 0.07999999821186066
       Motion state topic: motion_state
       Name: Teleop

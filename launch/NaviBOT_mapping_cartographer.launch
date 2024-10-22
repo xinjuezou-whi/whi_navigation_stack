@@ -5,6 +5,7 @@
   <arg name="vehicle" default="L1"/>
   <arg name="vehicle_model" default="differential"/>
   <arg name="fuse" default="true"/>
+  <arg name="use_imu" default="false"/>
   <arg name="record_bag" default="false"/>
 
   <param name="use_sim_time" value="false"/>
@@ -32,8 +33,9 @@
   </group>
 
   <group unless="$(arg record_bag)">
-    <arg name="robot_lua" value="backpack_2d_NaviBOT_ekf.lua" if="$(arg fuse)"/>
-    <arg name="robot_lua" value="backpack_2d_NaviBOT.lua" unless="$(arg fuse)"/>
+    <arg name="robot_lua" value="backpack_2d_NaviBOT_ekf.lua" if="$(eval fuse and not use_imu)"/>
+    <arg name="robot_lua" value="backpack_2d_NaviBOT_ekf_imu.lua" if="$(eval fuse and use_imu)"/>
+    <arg name="robot_lua" value="backpack_2d_NaviBOT.lua" if="$(eval not fuse and not use_imu)"/>
     <node name="cartographer_node" pkg="cartographer_ros"
         type="cartographer_node" args="
             -configuration_directory $(find cartographer_ros)/configuration_files
