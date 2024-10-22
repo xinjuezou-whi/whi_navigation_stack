@@ -92,6 +92,7 @@
 
   <!-- inspection -->
   <include file="$(find whi_pgnd_inspection_tensorrt)/launch/whi_pgnd_inspection_tensorrt.launch"/>
+  <include file="$(find whi_partial_discharge_sensor)/launch/whi_partial_discharge_sensor.launch"/>
 
   <!-- rviz -->
   <group if="$(arg with_rviz)">

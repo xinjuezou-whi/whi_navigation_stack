@@ -419,6 +419,7 @@ Visualization Manager:
     - Battery info topic: /whi/whi_battery_monitor/battery_data
       Class: whi_rviz_plugins/Navi_state
       Enabled: true
+      Estop topic: /whi/estop
       Goal topic: /whi/whi_move_base/current_goal
       IMU topic: /whi/whi_imu/imu_data
       Motion state topic: /whi/NaviBOT/motion_state
