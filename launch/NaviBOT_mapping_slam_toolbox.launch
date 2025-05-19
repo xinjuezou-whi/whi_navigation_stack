@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- arguments -->
+  <arg name="robot_name" default="whi"/>
+  <arg name="vehicle" default="L1"/>
+  <arg name="vehicle_model" default="differential"/>
+  <arg name="fuse" default="true"/>
+
+  <param name="use_sim_time" value="false"/>
+  
+  <group ns="$(arg robot_name)">
+    <!-- LiDAR -->
+    <!-- <include file="$(find delta_2b_lidar)/launch/delta_2b_lidar.launch" /> -->
+    <!-- <include file="$(find sick_scan)/launch/sick_nav_2xx.launch" /> -->
+    <include file="$(find lakibeam1)/launch/lakibeam1_scan.launch">
+      <arg name="frame_id" value="$(arg robot_name)/laser"/>
+    </include>
+    <!-- <include file="$(find rplidar_ros)/launch/rplidar.launch">
+      <arg name="screen_off" value="true"/>
+      <arg name="frame_id" value="$(arg robot_name)/laser"/>
+    </include> -->
+
+    <!--- robot configuration -->
+    <arg name="robot_launch" value="NaviBOT_ekf.launch" if="$(arg fuse)"/>
+    <arg name="robot_launch" value="NaviBOT.launch" unless="$(arg fuse)"/>
+    <include file="$(find whi_motion_interface)/launch/$(arg robot_launch)">
+      <arg name="robot_name" value="$(arg robot_name)"/>
+      <arg name="vehicle" value="$(arg vehicle)"/>
+      <arg name="vehicle_model" value="$(arg vehicle_model)"/>
+    </include>
+  </group>
+
+  <node pkg="slam_toolbox" type="async_slam_toolbox_node" name="slam_toolbox" output="screen">
+    <rosparam command="load" file="$(find slam_toolbox)/config/mapper_params_online_async.yaml"/>
+    <param name="odom_frame" value="whi/odom"/>
+    <param name="base_frame" value="whi/base_link"/>
+    <param name="scan_topic" value="/whi/scan"/>
+    <param name="resolution" value="0.05"/>
+  </node>
+
+  <node pkg="rviz" type="rviz" name="rviz" args="-d $(find whi_navigation_stack)/rviz/mapping_slam_toolbox.rviz" />
+
+</launch>
