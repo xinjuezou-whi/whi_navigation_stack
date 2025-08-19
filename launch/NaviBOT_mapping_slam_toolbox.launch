@@ -31,7 +31,7 @@
   </group>
 
   <node pkg="slam_toolbox" type="async_slam_toolbox_node" name="slam_toolbox" output="screen">
-    <rosparam command="load" file="$(find slam_toolbox)/config/mapper_params_online_async.yaml"/>
+    <rosparam command="load" file="$(find whi_navigation_stack)/param/mapper_params_online_async.yaml"/>
     <param name="odom_frame" value="whi/odom"/>
     <param name="base_frame" value="whi/base_link"/>
     <param name="scan_topic" value="/whi/scan"/>
